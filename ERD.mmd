@@ -1,0 +1,75 @@
+erDiagram
+    USERS {
+        int user_id PK
+        varchar name
+        varchar email UK
+        varchar password
+        varchar phone
+        varchar address
+        varchar profile_photo
+        enum role
+        int admin_slot UK
+        timestamp created_at
+    }
+    RELIEF_REQUESTS {
+        int request_id PK
+        int user_id FK
+        varchar requester_name
+        varchar beneficiary_phone
+        varchar disaster_type
+        varchar location
+        varchar city
+        varchar district
+        varchar state
+        varchar pin_code
+        varchar relief_type
+        text description
+        enum status
+        enum tracking_status
+        decimal latitude
+        decimal longitude
+        timestamp request_date
+    }
+    VOLUNTEERS {
+        int volunteer_id PK
+        varchar name
+        varchar phone
+        varchar skills
+        varchar location
+        timestamp created_at
+    }
+    RESOURCES {
+        int resource_id PK
+        varchar resource_name
+        varchar category
+        int quantity
+        int minimum_quantity
+        varchar unit
+        varchar location
+        timestamp updated_at
+    }
+    DISTRIBUTIONS {
+        int distribution_id PK
+        char submission_token UK
+        int request_id FK
+        int resource_id FK
+        int admin_id FK
+        int quantity
+        timestamp distributed_at
+        varchar beneficiary_name
+        varchar beneficiary_details
+        varchar distribution_location
+        text remarks
+        enum distribution_status
+    }
+    ADMIN_ACTIVITY_LOGS {
+        int activity_id PK
+        int admin_id FK
+        varchar description
+        timestamp activity_at
+    }
+    USERS ||--o{ RELIEF_REQUESTS : submits
+    RELIEF_REQUESTS ||--o{ DISTRIBUTIONS : receives
+    RESOURCES ||--o{ DISTRIBUTIONS : allocated
+    USERS ||--o{ DISTRIBUTIONS : administers
+    USERS ||--o{ ADMIN_ACTIVITY_LOGS : performs
