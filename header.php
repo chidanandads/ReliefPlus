@@ -18,7 +18,7 @@
     <?php if (!empty($_SESSION["user_id"])): ?>
       <a href="dashboard.php">Dashboard</a>
       <a href="profile.php">Profile</a>
-      <?php if (($_SESSION["role"] ?? "")==="admin"): ?><a href="admin.php">Admin</a><a href="reports.php">Reports</a><a href="map.php">Map</a><a href="admin_activity.php">Activity</a><?php endif; ?>
+      <?php if (($_SESSION["role"] ?? "")==="admin"): ?><a href="admin.php">Admin</a><a href="reports.php">Reports</a><a href="donors.php">Donors</a><a href="donations.php">Donations</a><a href="map.php">Map</a><a href="admin_activity.php">Activity</a><?php endif; ?>
       <a href="logout.php">Logout</a>
     <?php else: ?>
       <a href="login.php">Login</a><a href="admin_login.php">Admin</a><a class="nav-cta" href="register.php">Register</a>
